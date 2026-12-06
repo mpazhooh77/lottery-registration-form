@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ثبت‌نام قرعه‌کشی کانال سندس</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Vazirmatn', Tahoma, 'Segoe UI', Arial, sans-serif;
+      color: #1e293b;
+      background:
+        radial-gradient(circle at 88% 12%, rgba(249, 168, 212, 0.38), transparent 38%),
+        radial-gradient(circle at 12% 35%, rgba(240, 171, 252, 0.28), transparent 42%),
+        radial-gradient(circle at 75% 90%, rgba(253, 164, 175, 0.35), transparent 40%),
+        linear-gradient(135deg, #fff1f2 0%, #fdf2f8 52%, #fae8ff 100%);
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { width: 100%; max-width: 672px; margin: 12px auto; }
+    .card {
+      background: rgba(255, 255, 255, 0.97);
+      border: 1px solid #fbcfe8;
+      border-radius: 24px;
+      box-shadow: 0 20px 40px -14px rgba(244, 114, 182, 0.25);
+      overflow: visible;
+    }
+    .top-bar {
+      height: 6px;
+      width: 100%;
+      border-radius: 24px 24px 0 0;
+      background: linear-gradient(270deg, #f472b6, #fb7185, #e879f9);
+    }
+    .card-body { padding: 20px; }
+    .header {
+      border-bottom: 1px solid #fce7f3;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+    }
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 14px;
+      border-radius: 9999px;
+      background: linear-gradient(270deg, #fce7f3, #fae8ff);
+      color: #be185d;
+      border: 1px solid #fbcfe8;
+    }
+    .title { margin: 10px 0 4px; font-size: 19px; font-weight: 700; color: #0f172a; }
+    .subtitle { margin: 0; font-size: 13px; color: #64748b; line-height: 1.7; }
+
+    .form { display: flex; flex-direction: column; gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 6px; position: relative; min-width: 0; }
+    .field-label { font-size: 12px; font-weight: 600; color: #334155; }
+    .req { color: #f43f5e; }
+
+    .input, .select-trigger {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 16px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #fdf2f8;
+      color: #0f172a;
+      border: 1px solid #fbcfe8;
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .input::placeholder { color: #94a3b8; }
+    .input:focus, .select-trigger:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: #f472b6;
+      box-shadow: 0 0 0 3px #fce7f3;
+    }
+    .input-ltr { text-align: left; direction: ltr; }
+
+    .select-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .select-trigger:disabled { opacity: 0.6; cursor: not-allowed; }
+    .select-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #94a3b8; }
+    .select-label.has-value { color: #0f172a; }
+    .chevron {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: #f472b6;
+      transition: transform 0.22s ease-out;
+    }
+    .dropdown-wrap.is-open { z-index: 30; }
+    .dropdown-wrap.is-open .chevron { transform: rotate(180deg); }
+
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      left: 0;
+      margin-top: 6px;
+      z-index: 30;
+      background: #ffffff;
+      border: 1px solid #fbcfe8;
+      border-radius: 16px;
+      box-shadow: 0 18px 36px -10px rgba(244, 114, 182, 0.28);
+      overflow: hidden;
+      transform-origin: top center;
+      opacity: 0;
+      transform: translateY(-6px) scale(0.98);
+      pointer-events: none;
+      visibility: hidden;
+      transition: opacity 0.18s ease-out, transform 0.18s ease-out, visibility 0.18s;
+    }
+    .dropdown-wrap.is-open .dropdown-menu {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+      visibility: visible;
+    }
+    .dropdown-search-box { padding: 8px; border-bottom: 1px solid #fce7f3; }
+    .dropdown-search {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-family: inherit;
+      background: #fdf2f8;
+      color: #0f172a;
+      border: 1px solid #fbcfe8;
+    }
+    .dropdown-search:focus { outline: none; background: #fff; border-color: #f472b6; }
+    .dropdown-options {
+      max-height: 208px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .dropdown-opt {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 12px;
+      background: transparent;
+      color: #334155;
+      font-size: 14px;
+      font-family: inherit;
+      text-align: right;
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+    }
+    .dropdown-opt:hover { background: #fdf2f8; }
+    .dropdown-opt.selected { background: #fdf2f8; color: #be185d; font-weight: 600; }
+    .dropdown-empty { padding: 10px 12px; font-size: 12px; color: #94a3b8; text-align: center; }
+
+    .invites-box {
+      border-radius: 18px;
+      border: 1px solid #fbcfe8;
+      background: linear-gradient(135deg, rgba(253, 242, 248, 0.8), rgba(250, 232, 255, 0.55));
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .invites-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .invites-title { font-size: 12px; font-weight: 600; color: #1e293b; }
+    .invites-desc { margin: 4px 0 0; font-size: 12px; color: #64748b; line-height: 1.6; }
+    .chance-badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      background: linear-gradient(270deg, #ec4899, #d946ef);
+      color: #ffffff;
+      box-shadow: 0 4px 10px -2px rgba(236, 72, 153, 0.35);
+    }
+    .invites-list { display: flex; flex-direction: column; gap: 8px; }
+    .invite-row { display: flex; align-items: center; gap: 8px; }
+    .invite-input {
+      flex: 1;
+      min-width: 0;
+      padding: 9px 14px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #fbcfe8;
+      text-align: left;
+      direction: ltr;
+    }
+    .invite-input:focus { outline: none; border-color: #f472b6; box-shadow: 0 0 0 3px #fce7f3; }
+    .btn-plus, .btn-remove {
+      padding: 8px 14px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+    .btn-plus {
+      background: linear-gradient(270deg, #ec4899, #d946ef);
+      color: #ffffff;
+      box-shadow: 0 4px 10px -2px rgba(236, 72, 153, 0.3);
+    }
+    .btn-plus:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-remove { background: #fce7f3; color: #be185d; }
+    .btn-remove:hover { background: #fbcfe8; }
+    .limit-hint { margin: 0; font-size: 12px; color: #be185d; font-weight: 500; }
+
+    .confirm-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #475569;
+      cursor: pointer;
+      padding-top: 2px;
+    }
+    .confirm-label input { width: 16px; height: 16px; accent-color: #ec4899; cursor: pointer; }
+
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 4px; }
+    .btn-primary {
+      flex: 1;
+      padding: 11px 24px;
+      border-radius: 16px;
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      background: linear-gradient(270deg, #ec4899, #f43f5e, #d946ef);
+      color: #ffffff;
+      box-shadow: 0 10px 20px -6px rgba(236, 72, 153, 0.45);
+      cursor: pointer;
+      transition: filter 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-secondary {
+      padding: 11px 18px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      background: #fdf2f8;
+      color: #be185d;
+      border: 1px solid #fbcfe8;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .btn-secondary:hover { background: #fce7f3; }
+
+    .error-box {
+      margin-top: 14px;
+      border-radius: 16px;
+      border: 1px solid #fecdd3;
+      background: #fff1f2;
+      padding: 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #be123c;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(80, 7, 36, 0.36);
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transition: opacity 0.22s ease-out, visibility 0.22s;
+    }
+    .modal-overlay.is-open { opacity: 1; pointer-events: auto; visibility: visible; }
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      border-radius: 24px;
+      background: #ffffff;
+      border: 1px solid #fbcfe8;
+      box-shadow: 0 25px 50px -12px rgba(219, 39, 119, 0.28);
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(14px) scale(0.92);
+      transition: opacity 0.24s ease-out, transform 0.24s ease-out;
+    }
+    .modal-overlay.is-open .modal-card { opacity: 1; transform: translateY(0) scale(1); }
+    .modal-body { padding: 24px; text-align: center; display: flex; flex-direction: column; gap: 16px; }
+    .modal-icon {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #fce7f3, #fae8ff);
+      border: 1px solid #fbcfe8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #db2777;
+    }
+    .modal-tag { font-size: 12px; font-weight: 600; color: #db2777; }
+    .modal-title { margin: 6px 0; font-size: 16px; font-weight: 700; color: #0f172a; line-height: 1.7; }
+    .modal-sub { margin: 0; font-size: 14px; font-weight: 600; color: #059669; }
+    .modal-stats {
+      border-radius: 16px;
+      background: #fdf2f8;
+      border: 1px solid #fbcfe8;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .modal-invited { font-size: 14px; font-weight: 600; color: #9d174d; }
+    .modal-meta { font-size: 12px; color: #64748b; }
+    .modal-btn {
+      width: 100%;
+      padding: 11px;
+      border-radius: 16px;
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      background: linear-gradient(270deg, #ec4899, #f43f5e, #d946ef);
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (min-width: 640px) {
+      body { padding: 24px; }
+      .card-body { padding: 28px; }
+      .title { font-size: 21px; }
+      .subtitle { font-size: 14px; }
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .btn-primary { flex: 0 0 auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="top-bar"></div>
+      <div class="card-body">
+        <div class="header">
+          <span class="badge-pill">✨ ویژه اعضای کانال سندس 🌸</span>
+          <h1 class="title">فرم شرکت در قرعه‌کشی</h1>
+          <p class="subtitle">
+            همراه عزیز کانال سندس، برای شرکت در قرعه‌کشی اطلاعات زیر را با دقت پر کن و شانست رو امتحان کن!
+          </p>
+        </div>
+
+        <form id="raffleForm" class="form">
+          <div class="grid-2">
+            <div class="field">
+              <label for="fullName" class="field-label">
+                نام و نام خانوادگی <span class="req">*</span>
+              </label>
+              <input id="fullName" name="fullName" type="text" required maxlength="80" placeholder="مثلاً: سارا محمدی" class="input" />
+            </div>
+
+            <div class="field">
+              <label for="phone" class="field-label">
+                شماره تماس <span class="req">*</span>
+              </label>
+              <input id="phone" name="phone" type="tel" dir="ltr" required maxlength="11" pattern="^09\d{9}$" placeholder="09123456789"
+                title="شماره موبایل ۱۱ رقمی با ۰۹ شروع شود" class="input input-ltr" />
+            </div>
+
+            <div class="field dropdown-wrap" id="provinceWrapper">
+              <label id="provinceLabel" class="field-label">
+                استان <span class="req">*</span>
+              </label>
+              <input type="hidden" id="province" name="province" />
+              <button type="button" id="provinceTrigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="provinceLabel" class="select-trigger">
+                <span data-selected-label class="select-label">انتخاب استان...</span>
+                <svg class="chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                </svg>
+              </button>
+              <div id="provinceMenu" role="listbox" class="dropdown-menu">
+                <div class="dropdown-search-box">
+                  <input type="text" data-search placeholder="جستجوی استان..." class="dropdown-search" />
+                </div>
+                <div data-options class="dropdown-options"></div>
+              </div>
+            </div>
+
+            <div class="field dropdown-wrap" id="cityWrapper">
+              <label id="cityLabel" class="field-label">
+                شهر <span class="req">*</span>
+              </label>
+              <input type="hidden" id="city" name="city" />
+              <button type="button" id="cityTrigger" disabled aria-haspopup="listbox" aria-expanded="false" aria-labelledby="cityLabel" class="select-trigger">
+                <span data-selected-label class="select-label">ابتدا استان را انتخاب کنید</span>
+                <svg class="chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                </svg>
+              </button>
+              <div id="cityMenu" role="listbox" class="dropdown-menu">
+                <div class="dropdown-search-box">
+                  <input type="text" data-search placeholder="جستجوی شهر..." class="dropdown-search" />
+                </div>
+                <div data-options class="dropdown-options"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="invites-box">
+            <div class="invites-header">
+              <div>
+                <div class="invites-title">🎀 آیدی دوستان دعوت‌شده به کانال (اختیاری — حداکثر ۵ نفر)</div>
+                <p class="invites-desc">
+                  با دعوت هر دوست و ثبت آیدی او، یک شانس اضافه می‌گیری (تا سقف ۵ نفر). برای نفر بعدی «+» را بزن.
+                </p>
+              </div>
+              <span id="chanceBadge" class="chance-badge">شانس شما: ۱</span>
+            </div>
+
+            <div id="invitesContainer" class="invites-list">
+              <div class="invite-row">
+                <input type="text" dir="ltr" maxlength="50" placeholder="@friend_username" class="invite-input" />
+                <button type="button" id="addInviteBtn" title="افزودن آیدی بعدی" class="btn-plus">+</button>
+              </div>
+            </div>
+            <p id="inviteLimitHint" class="limit-hint hidden">حداکثر ۵ آیدی معرف قابل ثبت است.</p>
+          </div>
+
+          <label class="confirm-label">
+            <input id="memberConfirm" type="checkbox" required />
+            <span>تایید می‌کنم که عضو کانال سندس هستم</span>
+          </label>
+
+          <div class="actions">
+            <button type="submit" id="submitBtn" class="btn-primary">ثبت‌نام در قرعه‌کشی ✨</button>
+            <button type="reset" id="resetBtn" class="btn-secondary">ثبت نام مجدد</button>
+          </div>
+        </form>
+
+        <div id="errorBox" class="error-box hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Animated Success Popup Modal -->
+  <div id="successModal" role="dialog" aria-modal="true" aria-labelledby="successTitle" class="modal-overlay">
+    <div id="successModalCard" class="modal-card">
+      <div class="top-bar"></div>
+      <div class="modal-body">
+        <div class="modal-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 6L9 17l-5-5" />
+          </svg>
+        </div>
+
+        <div>
+          <div class="modal-tag">🌸 ثبت‌نام با موفقیت انجام شد 🌸</div>
+          <h2 id="successTitle" class="modal-title">خیلی خوشحالیم که همراه ما هستی به کانال ما خوش اومدی</h2>
+          <p class="modal-sub">نام شما در قرعه کشی ثبت شد</p>
+        </div>
+
+        <div class="modal-stats">
+          <div id="successInvitedText" class="modal-invited"></div>
+          <div id="successMetaText" class="modal-meta"></div>
+        </div>
+
+        <button type="button" id="closeSuccessModalBtn" class="modal-btn">باشه، متوجه شدم 💖</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyJlyO4Pftf1UESZsBWAJh7LHWGDH5rJAfcVo40FaVbeQYTZizu02o2VvmhuS1mk88/exec';
+
+    const iranData = {
+      "آذربایجان شرقی": ["تبریز", "مراغه", "مرند", "اهر", "میانه", "سراب", "بناب", "شبستر", "اسکو", "جلفا", "آذرشهر", "هشترود"],
+      "آذربایجان غربی": ["ارومیه", "خوی", "میاندوآب", "مهاباد", "بوکان", "سلماس", "نقده", "پیرانشهر", "سردشت", "ماکو", "شاهین‌دژ", "تکاب"],
+      "اردبیل": ["اردبیل", "پارس‌آباد", "مشگین‌شهر", "خلخال", "گرمی", "نمین", "بیله‌سوار", "سرعین"],
+      "اصفهان": ["اصفهان", "کاشان", "خمینی‌شهر", "نجف‌آباد", "شاهین‌شهر", "شهرضا", "فولادشهر", "مبارکه", "زرین‌شهر", "گلپایگان", "نایین", "خوانسار"],
+      "البرز": ["کرج", "فردیس", "کمال‌شهر", "نظرآباد", "محمدشهر", "ماهدشت", "اشتهارد", "طالقان", "هشتگرد"],
+      "ایلام": ["ایلام", "دهلران", "ایوان", "آبدانان", "دره‌شهر", "مهران", "سرابله"],
+      "بوشهر": ["بوشهر", "برازجان", "گناوه", "کنگان", "خورموج", "جم", "عسلویه", "دیلم", "دیر"],
+      "تهران": ["تهران", "اسلام‌شهر", "شهریار", "قدس", "ملارد", "ورامین", "پاکدشت", "ری", "رباط‌کریم", "دماوند", "فیروزکوه", "پردیس", "قرچک"],
+      "چهارمحال و بختیاری": ["شهرکرد", "بروجن", "لردگان", "فرخ‌شهر", "فارسان", "سامان", "اردل"],
+      "خراسان جنوبی": ["بیرجند", "قائن", "طبس", "فردوس", "نهبندان", "بشرویه", "سربیشه"],
+      "خراسان رضوی": ["مشهد", "نیشابور", "سبزوار", "تربت حیدریه", "کاشمر", "قوچان", "تربت جام", "تایباد", "چناران", "گناباد", "فریمان"],
+      "خراسان شمالی": ["بجنورد", "شیروان", "اسفراین", "آشخانه", "جاجرم", "فاروج", "گرمه"],
+      "خوزستان": ["اهواز", "دزفول", "آبادان", "خرمشهر", "بندر ماهشهر", "بهبهان", "اندیمشک", "ایذه", "شوشتر", "شوش", "مسجدسلیمان", "رامهرمز"],
+      "زنجان": ["زنجان", "ابهر", "خرمدره", "قیدار", "طارم", "ماهنشان"],
+      "سمنان": ["سمنان", "شاهرود", "دامغان", "گرمسار", "مهدی‌شهر", "میامی"],
+      "سیستان و بلوچستان": ["زاهدان", "زابل", "ایرانشهر", "چابهار", "سراوان", "خاش", "کنارک", "نیک‌شهر"],
+      "فارس": ["شیراز", "مرودشت", "جهرم", "فسا", "کازرون", "داراب", "لار", "آباده", "فیروزآباد", "نی‌ریز", "لامرد", "استهبان"],
+      "قزوین": ["قزوین", "تاکستان", "الوند", "آبیک", "بوئین‌زهرا", "محمدیه"],
+      "قم": ["قم", "قنوات", "جعفریه", "کهک", "دستجرد"],
+      "کردستان": ["سنندج", "سقز", "مریوان", "بانه", "قروه", "کامیاران", "بیجار", "دیواندره", "دهگلان"],
+      "کرمان": ["کرمان", "سیرجان", "رفسنجان", "جیرفت", "بم", "زرند", "کهنوج", "بافت", "بردسیر", "شهربابک"],
+      "کرمانشاه": ["کرمانشاه", "اسلام‌آباد غرب", "جوانرود", "کنگاور", "سرپل ذهاب", "سنقر", "هرسین", "پاوه", "صحنه"],
+      "کهگیلویه و بویراحمد": ["یاسوج", "دوگنبدان", "دهدشت", "لیکک", "چرام", "سی‌سخت"],
+      "گلستان": ["گرگان", "گنبد کاووس", "علی‌آباد کتول", "بندر ترکمن", "آزادشهر", "کردکوی", "مینودشت", "آق‌قلا"],
+      "گیلان": ["رشت", "بندر انزلی", "لاهیجان", "لنگرود", "تالش", "آستارا", "صومعه‌سرا", "فومن", "رودسر", "رودبار", "سیاهکل"],
+      "لرستان": ["خرم‌آباد", "بروجرد", "دورود", "الیگودرز", "کوهدشت", "ازنا", "الشتر", "نورآباد", "پلدختر"],
+      "مازندران": ["ساری", "بابل", "آمل", "قائم‌شهر", "بهشهر", "چالوس", "نکا", "تنکابن", "نوشهر", "بابلسر", "محمودآباد", "رامسر"],
+      "مرکزی": ["اراک", "ساوه", "خمین", "محلات", "دلیجان", "شازند", "تفرش", "آشتیان"],
+      "هرمزگان": ["بندرعباس", "میناب", "قشم", "بندر لنگه", "کیش", "حاجی‌آباد", "رودان", "بستک"],
+      "همدان": ["همدان", "ملایر", "نهاوند", "تویسرکان", "کبودرآهنگ", "اسدآباد", "بهار", "رزن"],
+      "یزد": ["یزد", "میبد", "اردکان", "بافق", "مهریز", "تفت", "ابرکوه"]
+    };
+
+    const openDropdowns = new Set();
+
+    function createAnimatedDropdown({ wrapperId, inputId, triggerId, menuId, defaultPlaceholder, onChange }) {
+      const wrapper = document.getElementById(wrapperId);
+      const hiddenInput = document.getElementById(inputId);
+      const trigger = document.getElementById(triggerId);
+      const menu = document.getElementById(menuId);
+      const labelEl = trigger.querySelector('[data-selected-label]');
+      const searchInput = menu.querySelector('[data-search]');
+      const optionsBox = menu.querySelector('[data-options]');
+
+      let items = [];
+      let placeholder = defaultPlaceholder;
+      let isOpen = false;
+
+      function renderOptions(filter = '') {
+        const query = filter.trim();
+        const filtered = query ? items.filter((item) => item.includes(query)) : items;
+        optionsBox.innerHTML = '';
+
+        if (!filtered.length) {
+          const empty = document.createElement('div');
+          empty.className = 'dropdown-empty';
+          empty.textContent = 'موردی یافت نشد';
+          optionsBox.appendChild(empty);
+          return;
+        }
+
+        const frag = document.createDocumentFragment();
+        filtered.forEach((item) => {
+          const selected = hiddenInput.value === item;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.role = 'option';
+          btn.setAttribute('aria-selected', String(selected));
+          btn.className = 'dropdown-opt' + (selected ? ' selected' : '');
+
+          const textSpan = document.createElement('span');
+          textSpan.textContent = item;
+          btn.appendChild(textSpan);
+
+          if (selected) {
+            const check = document.createElement('span');
+            check.textContent = '✓';
+            btn.appendChild(check);
+          }
+
+          btn.addEventListener('click', () => {
+            setValue(item);
+            close();
+            if (onChange) onChange(item);
+          });
+          frag.appendChild(btn);
+        });
+        optionsBox.appendChild(frag);
+      }
+
+      function setOpenState(open) {
+        if (trigger.disabled && open) return;
+        isOpen = open;
+        trigger.setAttribute('aria-expanded', String(open));
+        wrapper.classList.toggle('is-open', open);
+
+        if (open) {
+          openDropdowns.forEach((fn) => {
+            if (fn !== close) fn();
+          });
+          searchInput.value = '';
+          renderOptions('');
+          setTimeout(() => searchInput.focus(), 40);
+        }
+      }
+
+      function close() {
+        if (isOpen) setOpenState(false);
+      }
+
+      function open() {
+        setOpenState(true);
+      }
+
+      function setValue(val) {
+        hiddenInput.value = val || '';
+        labelEl.textContent = val || placeholder;
+        labelEl.classList.toggle('has-value', Boolean(val));
+      }
+
+      function setOptions(nextItems, nextPlaceholder, disabled = false) {
+        items = nextItems || [];
+        if (nextPlaceholder !== undefined) placeholder = nextPlaceholder;
+        trigger.disabled = disabled;
+        setValue('');
+        close();
+      }
+
+      openDropdowns.add(close);
+
+      trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        isOpen ? close() : open();
+      });
+
+      searchInput.addEventListener('input', () => renderOptions(searchInput.value));
+      searchInput.addEventListener('click', (e) => e.stopPropagation());
+      searchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const firstOption = optionsBox.querySelector('button[role="option"]');
+          if (firstOption) firstOption.click();
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!wrapper.contains(e.target)) close();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') close();
+      });
+
+      return {
+        getValue: () => hiddenInput.value,
+        setOptions,
+        setValue,
+        open,
+        close
+      };
+    }
+
+    const cityDropdown = createAnimatedDropdown({
+      wrapperId: 'cityWrapper',
+      inputId: 'city',
+      triggerId: 'cityTrigger',
+      menuId: 'cityMenu',
+      defaultPlaceholder: 'ابتدا استان را انتخاب کنید'
+    });
+
+    const provinceDropdown = createAnimatedDropdown({
+      wrapperId: 'provinceWrapper',
+      inputId: 'province',
+      triggerId: 'provinceTrigger',
+      menuId: 'provinceMenu',
+      defaultPlaceholder: 'انتخاب استان...',
+      onChange: (selectedProvince) => {
+        const cities = iranData[selectedProvince] || [];
+        if (!cities.length) {
+          cityDropdown.setOptions([], 'ابتدا استان را انتخاب کنید', true);
+          return;
+        }
+        cityDropdown.setOptions(cities, 'انتخاب شهر...', false);
+      }
+    });
+
+    provinceDropdown.setOptions(Object.keys(iranData), 'انتخاب استان...', false);
+
+    const MAX_INVITES = 5;
+    const invitesContainer = document.getElementById('invitesContainer');
+    const chanceBadge = document.getElementById('chanceBadge');
+    const addInviteBtn = document.getElementById('addInviteBtn');
+    const inviteLimitHint = document.getElementById('inviteLimitHint');
+
+    function getInvitedIds() {
+      const seen = new Set();
+      return Array.from(invitesContainer.querySelectorAll('.invite-input'))
+        .map((el) => el.value.trim())
+        .filter((val) => {
+          if (!val) return false;
+          const key = val.toLowerCase();
+          if (seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        })
+        .slice(0, MAX_INVITES);
+    }
+
+    function syncInviteControls() {
+      const rowCount = invitesContainer.querySelectorAll('.invite-row').length;
+      const atLimit = rowCount >= MAX_INVITES;
+      addInviteBtn.disabled = atLimit;
+      inviteLimitHint.classList.toggle('hidden', !atLimit);
+    }
+
+    function updateChanceBadge() {
+      const total = 1 + getInvitedIds().length;
+      chanceBadge.textContent = `شانس شما: ${total.toLocaleString('fa-IR')}`;
+    }
+
+    function createInviteRow() {
+      const row = document.createElement('div');
+      row.className = 'invite-row';
+
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.dir = 'ltr';
+      input.maxLength = 50;
+      input.placeholder = '@friend_username';
+      input.className = 'invite-input';
+      input.addEventListener('input', updateChanceBadge);
+
+      const removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
+      removeBtn.title = 'حذف این ردیف';
+      removeBtn.textContent = '×';
+      removeBtn.className = 'btn-remove';
+      removeBtn.addEventListener('click', () => {
+        row.remove();
+        syncInviteControls();
+        updateChanceBadge();
+      });
+
+      row.appendChild(input);
+      row.appendChild(removeBtn);
+      return row;
+    }
+
+    invitesContainer.querySelector('.invite-input').addEventListener('input', updateChanceBadge);
+
+    addInviteBtn.addEventListener('click', () => {
+      if (invitesContainer.querySelectorAll('.invite-row').length >= MAX_INVITES) return;
+      const row = createInviteRow();
+      invitesContainer.appendChild(row);
+      syncInviteControls();
+      row.querySelector('.invite-input').focus();
+    });
+
+    function resetInvites() {
+      const rows = invitesContainer.querySelectorAll('.invite-row');
+      rows.forEach((row, idx) => {
+        if (idx === 0) {
+          row.querySelector('.invite-input').value = '';
+        } else {
+          row.remove();
+        }
+      });
+      syncInviteControls();
+      updateChanceBadge();
+    }
+
+    const successModal = document.getElementById('successModal');
+    const successInvitedText = document.getElementById('successInvitedText');
+    const successMetaText = document.getElementById('successMetaText');
+    const closeSuccessModalBtn = document.getElementById('closeSuccessModalBtn');
+
+    function openSuccessModal({ name, invitedCount, code }) {
+      successInvitedText.textContent = `اعضای دعوت شده شما ${invitedCount.toLocaleString('fa-IR')} نفر`;
+      successMetaText.textContent = `${name} عزیز • کد پیگیری: ${code}`;
+      successModal.classList.add('is-open');
+    }
+
+    function closeSuccessModal() {
+      successModal.classList.remove('is-open');
+    }
+
+    closeSuccessModalBtn.addEventListener('click', closeSuccessModal);
+    successModal.addEventListener('click', (e) => {
+      if (e.target === successModal) closeSuccessModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && successModal.classList.contains('is-open')) closeSuccessModal();
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      setTimeout(() => {
+        provinceDropdown.setValue('');
+        cityDropdown.setOptions([], 'ابتدا استان را انتخاب کنید', true);
+        resetInvites();
+        closeSuccessModal();
+        document.getElementById('errorBox').classList.add('hidden');
+        document.getElementById('fullName').focus();
+      }, 0);
+    });
+
+    const STORAGE_KEY = 'sondos_raffle_registered_phones';
+    const phoneInput = document.getElementById('phone');
+
+    function normalizePhone(val) {
+      return String(val || '')
+        .replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+        .replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+        .replace(/\D/g, '');
+    }
+
+    phoneInput.addEventListener('input', () => {
+      const normalized = normalizePhone(phoneInput.value);
+      if (phoneInput.value !== normalized) phoneInput.value = normalized;
+    });
+
+    function getStoredPhones() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function saveStoredPhone(phone) {
+      try {
+        const list = getStoredPhones();
+        if (!list.includes(phone)) {
+          list.push(phone);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        }
+      } catch {
+        // Ignore storage errors in restricted contexts
+      }
+    }
+
+    function showDuplicateError(errorBox) {
+      errorBox.textContent = 'شما قبلاً با این شماره ثبت‌نام کرده‌اید.';
+      errorBox.classList.remove('hidden');
+      phoneInput.focus();
+    }
+
+    document.getElementById('raffleForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = document.getElementById('submitBtn');
+      const errorBox = document.getElementById('errorBox');
+      errorBox.classList.add('hidden');
+
+      const name = document.getElementById('fullName').value.trim();
+      const phone = normalizePhone(phoneInput.value);
+      phoneInput.value = phone;
+      const province = provinceDropdown.getValue();
+      const city = cityDropdown.getValue();
+
+      if (name.length < 2) {
+        errorBox.textContent = 'لطفاً نام و نام خانوادگی معتبر وارد کنید.';
+        errorBox.classList.remove('hidden');
+        document.getElementById('fullName').focus();
+        return;
+      }
+
+      if (!/^09\d{9}$/.test(phone)) {
+        errorBox.textContent = 'لطفاً شماره موبایل ۱۱ رقمی معتبر (با ۰۹) وارد کنید.';
+        errorBox.classList.remove('hidden');
+        phoneInput.focus();
+        return;
+      }
+
+      if (!province) {
+        errorBox.textContent = 'لطفاً استان خود را انتخاب کنید.';
+        errorBox.classList.remove('hidden');
+        provinceDropdown.open();
+        return;
+      }
+
+      if (!city) {
+        errorBox.textContent = 'لطفاً شهر خود را انتخاب کنید.';
+        errorBox.classList.remove('hidden');
+        cityDropdown.open();
+        return;
+      }
+
+      const invitedIds = getInvitedIds();
+      let invitedCount = invitedIds.length;
+      let code = 'RF-' + Math.floor(100000 + Math.random() * 900000);
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'در حال بررسی و ثبت...';
+
+      try {
+        const params = new URLSearchParams({
+          fullName: name,
+          phone,
+          province,
+          city,
+          invitedIds: invitedIds.join(', '),
+          trackingCode: code
+        });
+
+        try {
+          const res = await fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            body: params
+          });
+          const data = await res.json();
+          if (data && data.status === 'duplicate') {
+            showDuplicateError(errorBox);
+            return;
+          }
+          if (!data || data.status !== 'ok') {
+            errorBox.textContent = (data && data.message) || 'اطلاعات ارسالی معتبر نیست.';
+            errorBox.classList.remove('hidden');
+            return;
+          }
+          if (typeof data.invitedCount === 'number') invitedCount = data.invitedCount;
+          if (data.trackingCode) code = data.trackingCode;
+        } catch {
+          if (getStoredPhones().includes(phone)) {
+            showDuplicateError(errorBox);
+            return;
+          }
+          await fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            body: params
+          });
+        }
+
+        saveStoredPhone(phone);
+        openSuccessModal({ name, invitedCount, code });
+        document.getElementById('raffleForm').reset();
+        provinceDropdown.setValue('');
+        cityDropdown.setOptions([], 'ابتدا استان را انتخاب کنید', true);
+        resetInvites();
+      } catch (err) {
+        errorBox.textContent = 'خطا در ارسال اطلاعات. لطفاً اتصال اینترنت خود را بررسی کنید و دوباره تلاش کنید.';
+        errorBox.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'ثبت‌نام در قرعه‌کشی ✨';
+      }
+    });
+  </script>
+</body>
+</html>
